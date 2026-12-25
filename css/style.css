@@ -420,3 +420,20 @@ div.wpakp-wrapper h2 {
 div#wpwrap div#wpcontent div#wpbody div#wpbody-content div.wpakp-wrapper div.updated, div.error {
   margin: 5px 15px 2px 2px;
 }
+
+#wpvrk_keyboard_main_wrapper button#caps {
+	border: 0;
+	padding: 0;
+	font: 14px Arial, sans-serif;
+	cursor: pointer;
+}
+
+#wpvrk_keyboard_main_wrapper button#caps:focus-visible {
+	outline: 3px solid #075797;
+	outline-offset: 2px;
+}
+
+#wpvrk_keyboard_main_wrapper .wpavk-copy-status {
+	min-height: 1.5em;
+	line-height: 1.5;
+}
