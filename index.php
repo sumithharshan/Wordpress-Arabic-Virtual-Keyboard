@@ -39,18 +39,9 @@ $plugin = plugin_basename(__FILE__);
 add_filter("plugin_action_links_$plugin", 'wpavk_plugin_settings_link' );
 
 
-function wpavk_load_jquery_library() {
-    wp_deregister_script( 'jquery' );
-    wp_register_script( 'jquery', '//ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js');
-    wp_enqueue_script( 'jquery' );
-}     
-add_action('wp_enqueue_scripts', 'wpavk_load_jquery_library');
-
-
 function wpavk_keyboard_script() {
-	wp_enqueue_script( 'wp-arabic-keyboard', plugin_dir_url( __FILE__ ) . 'js/script.js', array(), '0.1', 'screen' );
-	wp_enqueue_script( 'wp-arabic-keyboard-zclip-min', plugin_dir_url( __FILE__ ) . 'js/jquery.zclip.js', array(), '1.1.1', 'screen' );
-}    
+	wp_enqueue_script( 'wp-arabic-keyboard', plugin_dir_url( __FILE__ ) . 'js/script.js', array( 'jquery' ), '2.0.1', true );
+}
 add_action('wp_enqueue_scripts', 'wpavk_keyboard_script');
 
 
@@ -58,7 +49,7 @@ add_action('wp_enqueue_scripts', 'wpavk_keyboard_script');
 
 
 function wpavk_prefix_add_stylesheet() {
-	wp_enqueue_style( 'wp-arabic-keyboard', plugin_dir_url( __FILE__ ) . 'css/style.css', array(), '0.1', 'screen' );
+	wp_enqueue_style( 'wp-arabic-keyboard', plugin_dir_url( __FILE__ ) . 'css/style.css', array(), '2.0.1', 'screen' );
 }
 add_action( 'wp_enqueue_scripts', 'wpavk_prefix_add_stylesheet' );
  
@@ -69,7 +60,6 @@ function wpavk_add_metatags(){
 	echo '<meta http-equiv="X-UA-Compatible" content="IE=Edge, chrome=1"/>';
 	echo '<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />';
 	
-	echo '<script>var wpvrk_site_url = "'.get_site_url().'";</script>';
 	
 }
 
@@ -81,7 +71,7 @@ function wpavk_keyboard_shortcode($atts) {
 	// define attributes and their defaults
     extract( shortcode_atts( array ('id' => '1'), $atts ) );
  	 
-	$keyboard_content = '<div id=\'wpvrk_keyboard_main_wrapper\'><div id=\'areawrapper\'><textarea tabindex=\'1\' class=\'resizable processed\' name=\'area\' dir=\'rtl\' id=\'area\'></textarea></div><div id=\'keyboard\'> <ul class=\'cf\' id=\'numbers\'>
+	$keyboard_content = '<div id=\'wpvrk_keyboard_main_wrapper\'><div id=\'areawrapper\'><textarea tabindex=\'1\' class=\'resizable processed\' name=\'area\' dir=\'rtl\' id=\'area\'></textarea></div><div class=\'wpavk-copy-status\' role=\'status\'></div><div id=\'keyboard\'> <ul class=\'cf\' id=\'numbers\'>
 	<li><a class=\'key c192\' onclick=\'wpavk_wr("ذ")\'><span>~</span>&#1584;</a></li>
 	<li><a class=\'key c49\' onclick=\'wpavk_wr("&#1633;")\'><span>1</span>&#1633;</a></li>
 	<li><a class=\'key c50\' onclick=\'wpavk_wr("&#1634;")\'><span>2</span>&#1634;</a></li>
@@ -114,7 +104,7 @@ function wpavk_keyboard_shortcode($atts) {
 	<li><a class=\'key c220 alt\' onclick=\'wpavk_wr("_")\'><span>- _</span></a></li>
 				</ul>
 				<ul class=\'cf\' id=\'asdfg\'>
-	<li><a class=\'key c20 alt\' id=\'caps\'><span>Copy</span></a></li>
+	<li><button type=\'button\' class=\'key c20 alt\' id=\'caps\'>Copy</button></li>
 	<li><a class=\'key c65\' onClick=\'wpavk_wr("ش")\'><span>a</span>&#1588;</a></li>
 	<li><a class=\'key c83\' onclick=\'wpavk_wr("س")\'><span>s</span>&#1587;</a></li>
 	<li><a class=\'key c68\' onclick=\'wpavk_wr("ي")\'><span>d</span>&#1610;</a></li>
